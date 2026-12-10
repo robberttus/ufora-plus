@@ -361,12 +361,11 @@
     }
 
     // 1. TimeEdit Authentication-pagina (https://www.timeedit.net/ugent):
-    // Klik automatisch op "Sign in with UGent account" (button.auth-config-button)
-    // zodat Chrome's bestaande Microsoft SSO-sessie van Ufora stil inlogt.
+    // Klik automatisch op "Sign in with UGent account" of op "Student"
     if (host === 'www.timeedit.net' || host === 'timeedit.net') {
       const clickedUgentAuth = tryAutoClickBest({
-        directSelector: 'button.auth-config-button',
-        textRegex: /sign in with ugent|inloggen met ugent|ugent account/i,
+        directSelector: 'button.auth-config-button, a[href*="/student"]',
+        textRegex: /^(sign in with ugent|inloggen met ugent|ugent account|student|studenten|leerling)$/i,
         maxTextLen: 48,
         actionKey: 'te_ugent_auth_btn',
       });
@@ -385,7 +384,7 @@
       if (!icalInput) {
         // Stap A: Op de roosterpagina (bv. ri1Q4.html) -> klik exact op <a class="iCalDialog" href="#iCalDialogContent">
         const clickedSubscribe = tryAutoClickBest({
-          directSelector: 'a.iCalDialog, a[href="#iCalDialogContent"]',
+          directSelector: 'a.iCalDialog, a[href="#iCalDialogContent"], .iCalDialog',
           textRegex: /^(?:17\s*)?(abonneren|subscribe)$/i,
           maxTextLen: 24,
           actionKey: 'te_subscribe',
@@ -394,7 +393,7 @@
           const msg = 'Abonneren openen in TimeEdit...';
           showGuideBar(msg, 'working');
           reportProgress(msg);
-          setTimeout(scheduleScan, 500);
+          setTimeout(scheduleScan, 450);
           return;
         }
 
@@ -431,6 +430,23 @@
           reportProgress(msg);
           setTimeout(scheduleScan, 800);
           return;
+        }
+
+        // Stap C: Op het rolkeuzescherm ("Student" vs "Medewerker/Docent", nog niet op /student) -> klik automatisch op Student!
+        if (!/\/student(\/|$)/i.test(window.location.pathname)) {
+          const clickedStudentRole = tryAutoClickBest({
+            directSelector: 'a[href*="/ugent/web/student"], a[href*="/web/student"], button[data-role="student"]',
+            textRegex: /^(student|studenten|leerling|student\s*[-–].*)$/i,
+            maxTextLen: 42,
+            actionKey: 'te_student_role',
+          });
+          if (clickedStudentRole) {
+            const msg = 'Student-rooster kiezen in TimeEdit...';
+            showGuideBar(msg, 'working');
+            reportProgress(msg);
+            setTimeout(scheduleScan, 700);
+            return;
+          }
         }
 
         showGuideBar(
@@ -761,8 +777,21 @@
           childList: true,
           subtree: true,
           attributes: true,
-          attributeFilter: ['value', 'href'],
+          attributeFilter: ['value', 'href', 'class', 'style'],
         });
+      }
+
+      // Periodieke check tijdens actieve auto-connect zodat asynchrone TimeEdit-knoppen (zoals Student of Abonneren)
+      // in achtergrondtabbladen nooit gemist worden
+      if (isAutoConnect) {
+        const poll = setInterval(() => {
+          if (autoConnectDone) {
+            clearInterval(poll);
+            return;
+          }
+          scan();
+        }, 650);
+        setTimeout(() => clearInterval(poll), 45000);
       }
     });
   });

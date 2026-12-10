@@ -294,6 +294,8 @@ function applyTheme(themePref) {
   document.documentElement.setAttribute('data-theme', resolved);
 }
 
+let lastReportedEmbeddedHeight = 0;
+
 function reportEmbeddedHeight() {
   if (!IS_EMBEDDED) return;
   requestAnimationFrame(() => {
@@ -304,17 +306,19 @@ function reportEmbeddedHeight() {
 
     let mainH = 0;
     if (!els.onboardingView.classList.contains('hidden')) {
-      mainH = els.onboardingView.scrollHeight;
+      const cardH = els.onboardingView.querySelector('.onboarding-card')?.offsetHeight || 300;
+      mainH = cardH + 72;
     } else if (!els.weekView.classList.contains('hidden')) {
       const hdrH = els.weekDayHeaders.offsetHeight || 0;
       const allDayH = els.allDayRow.classList.contains('hidden') ? 0 : els.allDayRow.offsetHeight;
-      const gridH = els.weekGridBody.offsetHeight || 0;
-      mainH = hdrH + allDayH + gridH;
+      // Gebruik de intrinsieke basis-uurhoogte zodat het uitrekken van de weekweergave nooit een oneindige resize-loop veroorzaakt
+      const hours = Number(els.weekGridBody.dataset.totalHours) || 10;
+      mainH = hdrH + allDayH + hours * HOUR_HEIGHT;
     } else if (!els.listView.classList.contains('hidden')) {
       mainH = els.listView.scrollHeight;
     }
 
-    let total = topbarH + demoH + errH + mainH + footerH + 4;
+    let total = Math.ceil(topbarH + demoH + errH + mainH + footerH + 4);
 
     // Zorg dat open modals nooit onderaan afgeknipt worden
     if (!els.settingsModal.classList.contains('hidden') || !els.eventModal.classList.contains('hidden')) {
@@ -324,7 +328,9 @@ function reportEmbeddedHeight() {
       }
     }
 
-    window.parent.postMessage({ type: 'UFORA_PLUS_HEIGHT', height: Math.ceil(total) }, '*');
+    if (Math.abs(total - lastReportedEmbeddedHeight) <= 2) return;
+    lastReportedEmbeddedHeight = total;
+    window.parent.postMessage({ type: 'UFORA_PLUS_HEIGHT', height: total }, '*');
   });
 }
 
@@ -712,6 +718,7 @@ function renderWeekView(dayCount, visibleEvents) {
   const totalHeight = totalHours * hourHeight;
 
   // 4. Bouw het roostergrid
+  els.weekGridBody.dataset.totalHours = String(totalHours);
   els.weekGridBody.style.gridTemplateColumns = gridCols;
   els.weekGridBody.style.height = `${totalHeight}px`;
   els.weekGridBody.textContent = '';
