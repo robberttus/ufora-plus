@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ufora+ — Verbeterde Ufora-ervaring voor UGent-studenten</title>
+  <meta name="description" content="Ufora+ maakt Ufora aan de UGent sneller, rustiger en op jouw maat: TimeEdit-lessenrooster, Dark Mode, eigen accentkleuren, snelle vakswitcher en betere Inhoud-weergaves." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="top-accent-strip"></div>
+    <div class="top-white-bar">
+      <div class="container top-white-inner">
+        <a href="index.html" class="brand-link">
+          <img src="assets/logo.png" alt="Ufora+ logo" class="brand-logo" />
+          <span class="brand-name">Ufora+</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-tagline">UGent · Betere Ufora-ervaring</span>
+        </a>
+        <div class="header-controls">
+          <div class="accent-picker" aria-label="Probeer een accentkleur">
+            <button type="button" class="accent-dot is-active" data-color="#1e64c8" style="background:#1e64c8" title="UGent Blauw"></button>
+            <button type="button" class="accent-dot" data-color="#ea580c" style="background:#ea580c" title="Oranje"></button>
+            <button type="button" class="accent-dot" data-color="#16a34a" style="background:#16a34a" title="Groen"></button>
+            <button type="button" class="accent-dot" data-color="#7c3aed" style="background:#7c3aed" title="Paars"></button>
+            <button type="button" class="accent-dot" data-color="#db2777" style="background:#db2777" title="Roze"></button>
+          </div>
+          <button id="siteThemeBtn" class="theme-btn" type="button" aria-label="Wissel licht of donker thema">🌙 Donker</button>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-blue-bar" aria-label="Hoofdnavigatie">
+      <div class="container nav-blue-inner">
+        <div class="nav-links">
+          <a href="index.html" class="nav-link is-active">Home</a>
+          <a href="download.html" class="nav-link">Download</a>
+          <a href="https://github.com/robberttus/ufora-upgrade" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+        <span class="nav-badge">v1.2.1 · Gratis &amp; open source</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Hero -->
+      <section class="card hero-card">
+        <div>
+          <div class="hero-pill">Browserextensie voor UGent-studenten</div>
+          <h1 class="hero-title">Ufora, maar sneller, rustiger en op jouw maat.</h1>
+          <p class="hero-sub">
+            Bekijk je TimeEdit-lessenrooster en Ufora-deadlines rechtstreeks onder <strong>Agenda</strong>,
+            zet <strong>Dark Mode</strong> en je eigen accentkleur aan, wissel razendsnel tussen vakken en
+            download volledige mappen als <code>.zip</code>.
+          </p>
+          <div class="hero-actions">
+            <a href="download.html" class="btn btn-primary">Download Ufora+</a>
+            <a href="#functies" class="btn btn-outline">Bekijk functies</a>
+          </div>
+          <div class="hero-meta">
+            <span>✓ 100% lokaal &amp; privé</span>
+            <span>✓ Alles aan/uit te zetten</span>
+            <span>✓ Gratis voor Chromium-browsers</span>
+          </div>
+        </div>
+
+        <div class="hero-preview">
+          <div class="preview-tabs" role="tablist" aria-label="Themavoorbeeld">
+            <button
+              type="button"
+              class="preview-tab is-active"
+              data-src="assets/schedule-light.png"
+              data-alt="Ufora+ Lessenrooster in licht thema"
+            >
+              Licht thema
+            </button>
+            <button
+              type="button"
+              class="preview-tab"
+              data-src="assets/schedule-dark.png"
+              data-alt="Ufora+ Lessenrooster in Dark Mode met oranje accentkleur"
+            >
+              Dark Mode
+            </button>
+          </div>
+          <div class="screenshot-frame">
+            <img
+              id="heroPreviewImg"
+              src="assets/schedule-light.png"
+              alt="Ufora+ Lessenrooster in licht thema"
+              data-zoomable="1"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Functies -->
+      <section id="functies" class="section">
+        <div class="section-head">
+          <h2 class="section-title">Wat Ufora+ verbetert</h2>
+          <p class="section-sub">Elke functie heeft een eigen schakelaar en uitleg in het instellingenmenu.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+            </div>
+            <h3>TimeEdit-rooster in Ufora</h3>
+            <p>Klik op Agenda en bekijk direct je persoonlijke week- en lijstoverzicht, automatisch samengevoegd met al je Ufora-deadlines.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+              </svg>
+            </div>
+            <h3>Dark Mode &amp; accentkleur</h3>
+            <p>Schakel Dark Mode in over heel Ufora en verander het standaard blauw naar oranje, groen, paars, roze of een eigen kleur.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h16M4 12h16M4 18h10"/>
+              </svg>
+            </div>
+            <h3>Snelle vakswitcher op hover</h3>
+            <p>Beweeg over het UGent-logo of je huidige vaknaam bovenaan om meteen tussen al je vakken en Ufora Home te wisselen.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="18" height="8" rx="1.5"/>
+              </svg>
+            </div>
+            <h3>Opgeruimde homepagina</h3>
+            <p>Vakken en Aankondigingen gescheiden in de header, kies je eigen startpagina en geniet van een strakke footer zonder scrollbar.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v6m0 0 3-3m-3 3-3-3M4 14h16M4 18h16"/>
+              </svg>
+            </div>
+            <h3>Aanpasbare blauwe header</h3>
+            <p>Vink apart voor de homepagina en voor vakken aan welke knoppen vaststaan; al de rest gaat netjes in één enkel <strong>Ander</strong>-menu.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>
+              </svg>
+            </div>
+            <h3>Betere Inhoud &amp; .zip-downloads</h3>
+            <p>Kies tussen Doorlopend en Bestandsbeheer, download hele mappen als <code>.zip</code> en sla bestanden op met hun leesbare Ufora-naam.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Screenshots -->
+      <section class="section">
+        <div class="section-head">
+          <h2 class="section-title">Schermafbeeldingen</h2>
+          <p class="section-sub">Klik op een afbeelding om ze groter te bekijken.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="card gallery-card" style="margin:0">
+            <div class="gallery-img-wrap">
+              <img src="assets/schedule-light.png" alt="Ufora+ Lessenrooster licht thema" data-zoomable="1" />
+            </div>
+            <figcaption class="gallery-caption">
+              <h4>Lessenrooster &amp; Ufora-deadlines</h4>
+              <p>Overzichtelijke week- en lijstweergave rechtstreeks onder de blauwe Ufora-header.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="card gallery-card" style="margin:0">
+            <div class="gallery-img-wrap">
+              <img src="assets/schedule-dark.png" alt="Ufora+ Dark Mode met oranje accentkleur" data-zoomable="1" />
+            </div>
+            <figcaption class="gallery-caption">
+              <h4>Dark Mode &amp; eigen accentkleuren</h4>
+              <p>Rustig donker thema gecombineerd met jouw favoriete kleur op header, knoppen en links.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="card gallery-card" style="margin:0">
+            <div class="gallery-img-wrap is-contain">
+              <img src="assets/popup-orange.png" alt="Ufora+ extensie-popup met kleuropties" data-zoomable="1" />
+            </div>
+            <figcaption class="gallery-caption">
+              <h4>Volgende les &amp; snelle instellingen</h4>
+              <p>Zie in één klik je volgende les en pas thema, accentkleur en functies direct aan.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="card gallery-card" style="margin:0">
+            <div class="gallery-img-wrap is-contain">
+              <img src="assets/popup-blue.png" alt="Ufora+ instellingenmenu in blauw thema" data-zoomable="1" />
+            </div>
+            <figcaption class="gallery-caption">
+              <h4>Alles zelf in te stellen</h4>
+              <p>Kies je Inhoud-weergave, startpagina en welke items je vastmaakt aan de header.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Privacy & CTA -->
+      <section class="card privacy-banner">
+        <div>
+          <h3>100% lokaal, zonder tracking of externe servers</h3>
+          <p>Al je instellingen en rooster-cache blijven gewoon in jouw eigen browser. Bekijk de broncode op GitHub of installeer Ufora+ in minder dan een minuut.</p>
+        </div>
+        <a href="download.html" class="btn btn-primary">Naar de downloadpagina →</a>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="download.html">Download</a>
+        <a href="https://github.com/robberttus/ufora-upgrade" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/robberttus/ufora-upgrade/issues" target="_blank" rel="noopener noreferrer">Rapporteer een bug</a>
+        <a href="https://github.com/robberttus/ufora-upgrade/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacybeleid</a>
+      </div>
+      <span class="footer-note">Ufora+ · Onafhankelijk studentenproject voor UGent</span>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vergrote schermafbeelding">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
