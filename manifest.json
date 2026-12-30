@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ufora+",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Verbetert Ufora (UGent): Dark Mode, accentkleuren, TimeEdit-rooster, snelle vakswitcher, betere Inhoud-weergaves en homepagina.",
   "icons": {
     "16": "icons/icon16.png",
