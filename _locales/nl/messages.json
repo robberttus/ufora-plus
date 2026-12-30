@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Ufora+",
+    "description": "Naam van de extensie"
+  },
+  "extDescription": {
+    "message": "Verbetert Ufora (UGent): Dark Mode, accentkleuren, TimeEdit-rooster, snelle vakswitcher, betere Inhoud-weergaves en homepagina.",
+    "description": "Korte beschrijving van de extensie"
+  }
+}

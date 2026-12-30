@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Ufora+",
+    "description": "Name of the extension"
+  },
+  "extDescription": {
+    "message": "Enhances Ufora (UGent): Dark Mode, accent colors, TimeEdit schedule, quick course switcher, better Content views, and homepage.",
+    "description": "Short description of the extension"
+  }
+}
