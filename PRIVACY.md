@@ -22,4 +22,4 @@ De extensie communiceert uitsluitend rechtstreeks vanuit jouw eigen browser met:
 Er zit geen tussenserver tussen jouw browser en deze diensten.
 
 ## 4. Contact
-Heb je vragen over dit privacybeleid? Open gerust een issue op https://github.com/robberttus/ufora-upgrade/issues.
+Heb je vragen over dit privacybeleid? Open gerust een issue op https://github.com/robberttus/ufora-plus/issues.

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacybeleid — Ufora+</title>
+  <meta name="description" content="Privacybeleid van de Ufora+ browserextensie voor UGent-studenten: 100% lokaal, geen tracking en geen externe servers." />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="top-accent-strip"></div>
+    <div class="top-white-bar">
+      <div class="container top-white-inner">
+        <a href="index.html" class="brand-link">
+          <img src="assets/logo.png" alt="Ufora+ logo" class="brand-logo" />
+          <span class="brand-name">Ufora+</span>
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-tagline">UGent · Betere Ufora-ervaring</span>
+        </a>
+        <div class="header-controls">
+          <div class="accent-picker" aria-label="Probeer een accentkleur">
+            <button type="button" class="accent-dot is-active" data-color="#1e64c8" style="background:#1e64c8" title="UGent Blauw"></button>
+            <button type="button" class="accent-dot" data-color="#ea580c" style="background:#ea580c" title="Oranje"></button>
+            <button type="button" class="accent-dot" data-color="#16a34a" style="background:#16a34a" title="Groen"></button>
+            <button type="button" class="accent-dot" data-color="#7c3aed" style="background:#7c3aed" title="Paars"></button>
+            <button type="button" class="accent-dot" data-color="#db2777" style="background:#db2777" title="Roze"></button>
+          </div>
+          <button id="siteThemeBtn" class="theme-btn" type="button" aria-label="Wissel licht of donker thema">🌙 Donker</button>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-blue-bar" aria-label="Hoofdnavigatie">
+      <div class="container nav-blue-inner">
+        <div class="nav-links">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="download.html" class="nav-link">Download</a>
+          <a href="support.html" class="nav-link">Ondersteuning</a>
+          <a href="https://github.com/robberttus/ufora-plus" class="nav-link" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+        <span class="nav-badge">Privacybeleid</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="card page-hero">
+        <h1>Privacybeleid — Ufora+</h1>
+        <p>Laatst bijgewerkt: december 2026. Jouw privacy staat centraal bij alles wat Ufora+ doet.</p>
+        <div class="summary-pill-row">
+          <span class="summary-pill">✓ Geen dataverzameling</span>
+          <span class="summary-pill">✓ Geen tracking of advertenties</span>
+          <span class="summary-pill">✓ 100% lokaal in je browser</span>
+          <span class="summary-pill">✓ Volledig open source</span>
+        </div>
+      </section>
+
+      <article class="card prose-card">
+        <h2>1. Geen gegevensverzameling</h2>
+        <p>
+          <strong>Ufora+</strong> verzamelt, verstuurt, verkoopt of deelt <strong>geen</strong> persoonsgegevens,
+          surfgeschiedenis, inloggegevens, wachtwoorden of andere gebruikersinformatie met ontwikkelaars of externe servers.
+          De extensie bevat geen analytics, geen telemetrie en geen advertenties.
+        </p>
+
+        <h2>2. Lokale opslag in jouw eigen browser</h2>
+        <p>
+          Alle instellingen en tijdelijke caches worden uitsluitend <strong>lokaal op jouw toestel</strong> opgeslagen
+          via <code>chrome.storage.local</code> en <code>localStorage</code>:
+        </p>
+        <ul>
+          <li>Jouw voorkeuren (thema/Dark Mode, gekozen accentkleur, Inhoud-weergave, vastgemaakte header-items en aan/uit-schakelaars).</li>
+          <li>Een lokale cache van je eigen TimeEdit iCal-lessenrooster, Ufora-deadlines en vakkenlijst zodat pagina's direct laden.</li>
+        </ul>
+        <p>
+          Je kunt deze gegevens op elk moment volledig wissen via de extensie-instellingen of door Ufora+ uit je browser te verwijderen.
+        </p>
+
+        <h2>3. Directe verbindingen met UGent &amp; TimeEdit</h2>
+        <p>De extensie communiceert uitsluitend rechtstreeks vanuit jouw eigen browser met:</p>
+        <ul>
+          <li><code>ufora.ugent.be</code> (via jouw bestaande ingelogde sessie) om de Ufora-interface aan te passen en je eigen vakkenlijst, inhoudsstructuur en deadlines weer te geven.</li>
+          <li><code>*.timeedit.net</code>, <code>oasis.ugent.be</code> en <code>*.ugent.be</code> om jouw persoonlijke iCal-lessenrooster op te halen.</li>
+        </ul>
+        <p>Er zit geen enkele tussenserver tussen jouw browser en deze diensten.</p>
+
+        <h2>4. Machtigingen (Permissions)</h2>
+        <ul>
+          <li><code>storage</code>: enkel voor het lokaal bewaren van instellingen en lokale cache.</li>
+          <li><code>downloads</code>: enkel voor het hernoemen van gedownloade Ufora-bestanden naar hun weergavenaam en voor het starten van door jou gevraagde <code>.zip</code>-mapdownloads.</li>
+          <li><strong>Hostrechten:</strong> enkel voor Ufora en UGent/TimeEdit om de interface te verbeteren en het rooster lokaal op te halen.</li>
+        </ul>
+
+        <h2>5. Open source &amp; contact</h2>
+        <p>
+          De volledige broncode van Ufora+ is publiek in te kijken op
+          <a href="https://github.com/robberttus/ufora-plus" target="_blank" rel="noopener noreferrer">GitHub</a>.
+          Heb je vragen over dit privacybeleid? Open gerust een issue op
+          <a href="https://github.com/robberttus/ufora-plus/issues" target="_blank" rel="noopener noreferrer">github.com/robberttus/ufora-plus/issues</a>.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="download.html">Download</a>
+        <a href="support.html">Ondersteuning</a>
+        <a href="privacy.html">Privacybeleid</a>
+        <a href="https://github.com/robberttus/ufora-plus" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/robberttus/ufora-plus/issues" target="_blank" rel="noopener noreferrer">Rapporteer een bug</a>
+      </div>
+      <span class="footer-note">Ufora+ · Onafhankelijk studentenproject voor UGent</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

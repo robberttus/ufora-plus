@@ -27,4 +27,4 @@ Geen build-stappen of extra software nodig (werkt ook in Edge, Brave, Opera en A
 1. Open Chrome en ga naar `chrome://extensions`
 2. Zet rechtsboven **Ontwikkelaarsmodus** (Developer mode) aan.
 3. Klik linksboven op **Uitgepakte extensie laden** (Load unpacked).
-4. Selecteer deze map (`ufora-upgrade`).
+4. Selecteer deze map (`ufora-plus`).
